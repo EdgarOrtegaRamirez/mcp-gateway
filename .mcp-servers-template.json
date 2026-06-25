@@ -1,0 +1,9 @@
+# .mcp_servers.json is created by some MCP tools for configuration
+.mcp_servers.json
+
+# Config file with secrets (user-specific)
+config.local.yaml
+config.local.json
+
+# Cache files
+.cache/
