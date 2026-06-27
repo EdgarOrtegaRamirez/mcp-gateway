@@ -3,8 +3,8 @@
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from gateway.config import GatewayConfig, ServerConfig
-from gateway.gateway import Gateway
+from mcp_gateway.config import GatewayConfig, ServerConfig
+from mcp_gateway.gateway import Gateway
 
 
 class TestGatewayInit:

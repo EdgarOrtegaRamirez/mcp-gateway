@@ -7,8 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-from gateway.config import GatewayConfig, load_config, sample_config
-from gateway.gateway import Gateway
+from mcp_gateway.config import GatewayConfig, load_config, sample_config
+from mcp_gateway.gateway import Gateway
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -98,7 +98,7 @@ def cmd_start(args: argparse.Namespace) -> int:
         print(f"Error: {e}", file=sys.stderr)
         return 1
 
-    from gateway.server import create_mcp_server
+    from mcp_gateway.server import create_mcp_server
 
     mcp_server = create_mcp_server(config)
     mcp_server.run(transport=args.transport)

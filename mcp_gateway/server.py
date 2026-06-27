@@ -10,8 +10,8 @@ from typing import Any
 import mcp.types as types
 from mcp.server import FastMCP
 
-from gateway.config import GatewayConfig, load_config
-from gateway.gateway import Gateway
+from mcp_gateway.config import GatewayConfig, load_config
+from mcp_gateway.gateway import Gateway
 
 logger = logging.getLogger(__name__)
 
@@ -103,7 +103,7 @@ async def run_gateway_server(config_path: str | None = None) -> None:
     if config_path:
         config = load_config(config_path)
     else:
-        from gateway.config import parse_config
+        from mcp_gateway.config import parse_config
         import yaml
         # Default: try config.yaml in current dir
         import os

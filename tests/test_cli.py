@@ -5,7 +5,7 @@ from unittest.mock import patch, MagicMock
 import json
 import asyncio
 
-from gateway.cli import build_parser, main, cmd_sample_config
+from mcp_gateway.cli import build_parser, main, cmd_sample_config
 
 
 class TestParser:

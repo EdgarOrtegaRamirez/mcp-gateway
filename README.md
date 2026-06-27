@@ -4,7 +4,7 @@ Unified multi-server MCP gateway — aggregate multiple MCP servers into one int
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Tests](https://img.shields.io/badge/tests-43_passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-37_passed-brightgreen.svg)](tests/)
 
 ## What it does
 
@@ -153,7 +153,7 @@ pip install pytest pytest-asyncio
 pytest tests/ -v
 ```
 
-43 tests covering config parsing, gateway engine, CLI commands, and tool dispatch.
+37 tests covering config parsing, gateway engine, CLI commands, and tool dispatch.
 
 ## License
 

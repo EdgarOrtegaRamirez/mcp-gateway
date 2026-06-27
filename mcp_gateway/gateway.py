@@ -10,7 +10,7 @@ import mcp
 import mcp.client.stdio
 import mcp.types as types
 
-from gateway.config import GatewayConfig, ServerConfig
+from mcp_gateway.config import GatewayConfig, ServerConfig
 
 logger = logging.getLogger(__name__)
 

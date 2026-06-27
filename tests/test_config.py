@@ -5,7 +5,7 @@ import tempfile
 import yaml
 from pathlib import Path
 
-from gateway.config import (
+from mcp_gateway.config import (
     GatewayConfig,
     ServerConfig,
     load_config,
