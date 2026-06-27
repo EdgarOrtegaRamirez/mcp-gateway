@@ -1,7 +1,7 @@
 """Tests for MCP Gateway core engine."""
 
 import pytest
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 from mcp_gateway.config import GatewayConfig, ServerConfig
 from mcp_gateway.gateway import Gateway

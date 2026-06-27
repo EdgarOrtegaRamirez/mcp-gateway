@@ -1,9 +1,7 @@
 """Tests for MCP Gateway CLI."""
 
 import pytest
-from unittest.mock import patch, MagicMock
 import json
-import asyncio
 
 from mcp_gateway.cli import build_parser, main, cmd_sample_config
 
@@ -107,7 +105,8 @@ class TestCmdCall:
 
     def test_call_invalid_args(self):
         # Create a valid config file for testing
-        import tempfile, os
+        import tempfile
+        import os
         with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
             f.write("servers: []\n")
             cfg = f.name

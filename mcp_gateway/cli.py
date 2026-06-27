@@ -5,9 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from pathlib import Path
 
-from mcp_gateway.config import GatewayConfig, load_config, sample_config
+from mcp_gateway.config import load_config, sample_config
 from mcp_gateway.gateway import Gateway
 
 
