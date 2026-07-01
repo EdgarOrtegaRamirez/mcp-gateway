@@ -14,6 +14,7 @@ from typing import Any
 @dataclass
 class ServerConfig:
     """Configuration for a single MCP server."""
+
     name: str
     command: str | None = None
     args: list[str] = field(default_factory=list)
@@ -27,6 +28,7 @@ class ServerConfig:
 @dataclass
 class GatewayConfig:
     """Full gateway configuration."""
+
     servers: list[ServerConfig] = field(default_factory=list)
     default_transport: str = "stdio"
     tool_prefix: str = ""  # prefix for tool names to avoid collisions
@@ -50,16 +52,18 @@ def parse_config(data: dict[str, Any]) -> GatewayConfig:
     """Parse raw config dict into GatewayConfig."""
     servers = []
     for srv in data.get("servers", []):
-        servers.append(ServerConfig(
-            name=srv["name"],
-            command=srv.get("command"),
-            args=srv.get("args", []),
-            url=srv.get("url"),
-            env=srv.get("env", {}),
-            transport=srv.get("transport", "stdio"),
-            enabled=srv.get("enabled", True),
-            description=srv.get("description", ""),
-        ))
+        servers.append(
+            ServerConfig(
+                name=srv["name"],
+                command=srv.get("command"),
+                args=srv.get("args", []),
+                url=srv.get("url"),
+                env=srv.get("env", {}),
+                transport=srv.get("transport", "stdio"),
+                enabled=srv.get("enabled", True),
+                description=srv.get("description", ""),
+            )
+        )
 
     return GatewayConfig(
         servers=servers,

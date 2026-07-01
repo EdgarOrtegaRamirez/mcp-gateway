@@ -31,13 +31,15 @@ def create_mcp_server(config: GatewayConfig) -> FastMCP:
         """List all connected MCP servers with their tool counts."""
         servers = []
         for name, conn in gateway.connections.items():
-            servers.append({
-                "name": name,
-                "description": conn.config.description,
-                "transport": conn.config.transport,
-                "tool_count": len(conn.tools),
-                "resource_count": len(conn.resources),
-            })
+            servers.append(
+                {
+                    "name": name,
+                    "description": conn.config.description,
+                    "transport": conn.config.transport,
+                    "tool_count": len(conn.tools),
+                    "resource_count": len(conn.resources),
+                }
+            )
         return servers
 
     @mcp_server.tool()
@@ -64,11 +66,13 @@ def create_mcp_server(config: GatewayConfig) -> FastMCP:
                     if isinstance(content, types.TextContent):
                         output.append({"type": "text", "text": content.text})
                     elif isinstance(content, types.ImageContent):
-                        output.append({
-                            "type": "image",
-                            "data": content.data,
-                            "mimeType": content.mimeType,
-                        })
+                        output.append(
+                            {
+                                "type": "image",
+                                "data": content.data,
+                                "mimeType": content.mimeType,
+                            }
+                        )
                     else:
                         output.append({"type": "other", "data": str(content)})
             return {
@@ -103,8 +107,10 @@ async def run_gateway_server(config_path: str | None = None) -> None:
     else:
         from mcp_gateway.config import parse_config
         import yaml
+
         # Default: try config.yaml in current dir
         import os
+
         default_path = os.path.join(os.getcwd(), "config.yaml")
         if os.path.exists(default_path):
             with open(default_path) as f:

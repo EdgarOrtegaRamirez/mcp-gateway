@@ -31,12 +31,14 @@ examples:
     # start subcommand
     start_parser = subparsers.add_parser("start", help="Start the MCP gateway server")
     start_parser.add_argument(
-        "--config", "-c",
+        "--config",
+        "-c",
         default="config.yaml",
         help="Path to configuration file (default: config.yaml)",
     )
     start_parser.add_argument(
-        "--transport", "-t",
+        "--transport",
+        "-t",
         choices=["stdio", "sse", "streamable-http"],
         default="stdio",
         help="Transport to use (default: stdio)",
@@ -55,9 +57,10 @@ examples:
     call_parser.add_argument("--config", "-c", default="config.yaml")
     call_parser.add_argument("--name", "-n", required=True, help="Tool name to call")
     call_parser.add_argument(
-        "--args", "-a",
+        "--args",
+        "-a",
         default="{}",
-        help='JSON string of arguments (default: {})',
+        help="JSON string of arguments (default: {})",
     )
 
     # sample-config subcommand
@@ -165,7 +168,11 @@ def cmd_call(args: argparse.Namespace) -> int:
                         output.append(content)
                     else:
                         output.append({"type": "text", "text": str(content)})
-            print(json.dumps({"content": output, "isError": getattr(result, "isError", False)}, indent=2))
+            print(
+                json.dumps(
+                    {"content": output, "isError": getattr(result, "isError", False)}, indent=2
+                )
+            )
         except Exception as e:
             print(f"Error: {e}", file=sys.stderr)
             await gateway.stop()

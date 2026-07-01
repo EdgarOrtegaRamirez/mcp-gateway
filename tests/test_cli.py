@@ -28,12 +28,17 @@ class TestParser:
 
     def test_call_command(self):
         parser = build_parser()
-        args = parser.parse_args([
-            "call",
-            "--config", "config.yaml",
-            "--name", "test-tool",
-            "--args", '{"key": "value"}',
-        ])
+        args = parser.parse_args(
+            [
+                "call",
+                "--config",
+                "config.yaml",
+                "--name",
+                "test-tool",
+                "--args",
+                '{"key": "value"}',
+            ]
+        )
         assert args.command == "call"
         assert args.name == "test-tool"
         assert json.loads(args.args) == {"key": "value"}
@@ -107,17 +112,23 @@ class TestCmdCall:
         # Create a valid config file for testing
         import tempfile
         import os
+
         with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
             f.write("servers: []\n")
             cfg = f.name
         try:
             # With no servers, the gateway will raise RuntimeError
             with pytest.raises(RuntimeError, match="No servers connected"):
-                main([
-                    "call",
-                    "--config", cfg,
-                    "--name", "test",
-                    "--args", "not-json",
-                ])
+                main(
+                    [
+                        "call",
+                        "--config",
+                        cfg,
+                        "--name",
+                        "test",
+                        "--args",
+                        "not-json",
+                    ]
+                )
         finally:
             os.unlink(cfg)

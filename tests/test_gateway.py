@@ -34,9 +34,7 @@ class TestGatewayProperties:
         assert gateway.all_tools == []
 
     def test_all_tools_with_mock_data(self):
-        config = GatewayConfig(
-            servers=[ServerConfig(name="test")]
-        )
+        config = GatewayConfig(servers=[ServerConfig(name="test")])
         gateway = Gateway(config)
 
         # Mock a connection with tools
@@ -98,17 +96,13 @@ class TestGatewayCallTool:
         mock_conn1.tools = [mock_tool1]
         mock_conn1.config.name = "server1"
         mock_conn1.session = AsyncMock()
-        mock_conn1.session.call_tool = AsyncMock(
-            return_value=MagicMock(content=[], isError=False)
-        )
+        mock_conn1.session.call_tool = AsyncMock(return_value=MagicMock(content=[], isError=False))
 
         mock_conn2 = MagicMock()
         mock_conn2.tools = [mock_tool2]
         mock_conn2.config.name = "server2"
         mock_conn2.session = AsyncMock()
-        mock_conn2.session.call_tool = AsyncMock(
-            return_value=MagicMock(content=[], isError=False)
-        )
+        mock_conn2.session.call_tool = AsyncMock(return_value=MagicMock(content=[], isError=False))
 
         gateway.connections["server1"] = mock_conn1
         gateway.connections["server2"] = mock_conn2

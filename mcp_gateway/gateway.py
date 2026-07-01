@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 @dataclass
 class ServerConnection:
     """A single connected MCP server."""
+
     config: ServerConfig
     session: mcp.ClientSession | None = None
     read_stream: Any = None
@@ -49,7 +50,9 @@ class Gateway:
                 started.append(server_cfg.name)
                 logger.info(
                     "Connected to %s: %d tools, %d resources",
-                    server_cfg.name, len(conn.tools), len(conn.resources),
+                    server_cfg.name,
+                    len(conn.tools),
+                    len(conn.resources),
                 )
             except Exception:
                 logger.exception("Failed to connect to server: %s", server_cfg.name)
@@ -156,12 +159,14 @@ class Gateway:
         resources = []
         for name, conn in self.connections.items():
             for resource in conn.resources:
-                resources.append({
-                    "name": resource.name,
-                    "uri": resource.uri,
-                    "description": resource.description or "",
-                    "source_server": name,
-                })
+                resources.append(
+                    {
+                        "name": resource.name,
+                        "uri": resource.uri,
+                        "description": resource.description or "",
+                        "source_server": name,
+                    }
+                )
         return resources
 
     def get_server_names(self) -> list[str]:
